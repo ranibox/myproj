@@ -219,6 +219,12 @@ table.lst,table.dt{width:100%;border-collapse:collapse;font-size:14px}
 .flag{display:inline-block;margin-left:6px;font-size:12px;font-weight:600;color:var(--warn-txt);border-bottom:1px dashed var(--warn)}
 .gapl{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:14px;color:var(--warn-txt)}
 
+.subtabs{display:inline-flex;margin-top:18px;border:1px solid var(--line-strong);border-radius:2px}
+.subtabs button{background:transparent;border:0;padding:8px 18px;font:500 14px var(--font);color:var(--text);cursor:pointer}
+.subtabs button+button{border-left:1px solid var(--line-strong)}
+.subtabs button.on{background:var(--ink);color:var(--bg);font-weight:700}
+.subtabs button b{margin-left:6px;font-weight:600}
+
 /* footer */
 footer{margin-top:96px;border-top:1px solid var(--line-strong)}
 footer .wrap{display:flex;align-items:center;gap:16px;padding-top:20px;padding-bottom:48px;font-size:13px;color:var(--sub)}
@@ -493,7 +499,8 @@ const IP_TABS=[
  {key:'cert',name:'제품인증',keys:['GS인증','제품시험인증'],eye:'Product Certification',title:'제품인증 현황'},
  {key:'copyright',name:'저작물',keys:['컴퓨터 프로그램 저작물','저작물'],eye:'Program Copyright',title:'프로그램 저작물 현황'}
 ];
-let cur='patent';
+let cur='patent', sub='GS인증';
+const CERT_SUBS=[{k:'GS인증',h:'cert',eye:'GS Certification'},{k:'제품시험인증',h:'cert-test',eye:'Product Test Certification'}];
 const STATUSES=['등록완료','심사중','출원완료','출원중','후보','포기·소멸'];
 let S=load(), tab='this', editIdx=-1, delArmed=false, resetArmed=false, syncErr='';
 
@@ -544,13 +551,16 @@ function render(){
  $('ftL').textContent=`특허 ${s.L.length}건 · 시트 기준일 ${fmtD(S.meta.base)}`;
 }
 
-function setTab(k){cur=k;try{history.replaceState(null,'',k==='patent'?location.pathname:'#'+k)}catch(e){location.hash=k}render();window.scrollTo(0,0)}
-function readHash(){const h=location.hash.slice(1);cur=IP_TABS.some(t=>t.key===h)?h:'patent'}
+function setTab(k){cur=k;try{history.replaceState(null,'',k==='patent'?location.pathname:'#'+(k==='cert'?CERT_SUBS.find(x=>x.k===sub).h:k))}catch(e){location.hash=k}render();window.scrollTo(0,0)}
+function setSub(k){sub=k;try{history.replaceState(null,'','#'+CERT_SUBS.find(x=>x.k===k).h)}catch(e){}render()}
+function readHash(){let h=location.hash.slice(1);const c=CERT_SUBS.find(x=>x.h===h);if(c){sub=c.k;h='cert'}cur=IP_TABS.some(t=>t.key===h)?h:'patent'}
 window.addEventListener('hashchange',()=>{readHash();render()});
 
 /* 디자인등록 · 제품인증 · 저작물 공통 화면 */
 function renderIP(key){
- const t=IP_TABS.find(x=>x.key===key), A=(S.ip[key]||[]).slice();
+ const t0=IP_TABS.find(x=>x.key===key), isCert=key==='cert';
+ const ALL=(S.ip[key]||[]).slice(), A=isCert?ALL.filter(p=>p.kind===sub):ALL;
+ const t=isCert?{...t0,name:sub,title:sub+' 현황',eye:CERT_SUBS.find(x=>x.k===sub).eye}:t0;
  const ry2=p=>p.reg?Number(String(p.reg).slice(0,4)):null;
  const reg=A.filter(p=>p.status==='등록완료'), pend=A.filter(p=>p.status!=='등록완료');
  const nowY=A.filter(p=>p.status==='등록완료'&&ry2(p)===Y()), past=reg.filter(p=>ry2(p)&&ry2(p)<Y());
@@ -564,7 +574,7 @@ function renderIP(key){
   {l:`기존 등록 (~${Y()-1})`,v:past.length,u:'건',sub:'합계 관리'},
   {l:`${Y()} 등록`,v:nowY.length,u:'건',sub:`${Y()}년 등록일 기준`,c:'em'},
   {l:'연결 제품',v:main.length-miss.length,u:'/'+main.length,sub:'플랫폼·솔루션 기준'},
-  {l:'미보유 제품',v:miss.length,u:'종',sub:key==='cert'?`GS인증 3년 경과 ${A.filter(gsOld).length}건`:'플랫폼·솔루션 중',c:'warn'}
+  {l:'미보유 제품',v:miss.length,u:'종',sub:isCert&&sub==='GS인증'?`3년 경과 · 갱신 검토 ${A.filter(gsOld).length}건`:'플랫폼·솔루션 중',c:'warn'}
  ];
  // products incl. ones outside the product list
  const extra=[...new Set(A.flatMap(p=>p.products))].filter(n=>!S.products.some(x=>x.name===n));
@@ -580,6 +590,7 @@ function renderIP(key){
  <div class="wrap head">
   <span class="eyebrow">00 — ${esc(t.eye)}</span>
   <h1>${esc(t.title)} <span class="em">${Y()}</span></h1>
+  ${isCert?`<div class="subtabs" role="tablist">${CERT_SUBS.map(c=>`<button class="${sub===c.k?'on':''}" role="tab" aria-selected="${sub===c.k}" onclick="setSub('${c.k}')">${c.k}<b>${ALL.filter(p=>p.kind===c.k).length}</b></button>`).join('')}</div>`:''}
   <div class="metarow">
    <span class="basebox">시트 기준일 ${fmtD(S.meta.base)}</span>
    <span>원본 ${esc(S.meta.source)}</span>
