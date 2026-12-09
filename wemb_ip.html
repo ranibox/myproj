@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WEMB IP 지식재산 현황 — 특허</title>
+<title>WEMB IP 지식재산 현황</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
@@ -36,18 +36,20 @@ button{font-family:var(--font)}
 /* nav */
 .meta{border-bottom:1px solid var(--line);font-size:13px;color:var(--sub)}
 .meta .wrap{display:flex;justify-content:space-between;padding-top:9px;padding-bottom:9px}
-.nav{border-bottom:1px solid var(--line)}
+.nav{background:#161b29;border-bottom:1px solid #161b29;position:sticky;top:0;z-index:40}
 .nav .wrap{display:flex;align-items:center;gap:32px;height:64px}
-.logo{color:var(--ink);font-size:18px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
-.logo span{font-size:13px;font-weight:500;color:var(--sub);margin-left:8px}
-.iptabs{display:flex;gap:22px;flex:1;overflow-x:auto;scrollbar-width:none}
-.iptabs button{background:none;border:0;padding:20px 0 19px;font-size:14px;color:var(--text);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
-.iptabs button.on{color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;font-size:18px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.logo img{height:16px;display:block;padding-right:16px;margin-right:6px;border-right:1px solid rgba(255,255,255,.3);box-sizing:content-box}
+.logo span{font-size:18px;font-weight:500;color:#fff}
+.iptabs{display:flex;gap:28px;flex:1;overflow-x:auto;scrollbar-width:none}
+.iptabs button{background:none;border:0;padding:20px 0 18px;font-size:16px;color:#E4E7EC;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.iptabs button.on{color:#fff;font-weight:700;border-bottom-color:#fff}
+.iptabs button:hover{color:#fff}
 .iptabs button[disabled]{cursor:default;color:var(--sub)}
-.iptabs button b{font-weight:600;font-size:13px;margin-left:5px;color:var(--sub)}
-.iptabs button.on b{color:var(--ink)}
-.theme{flex-shrink:0;width:40px;height:40px;border:1px solid var(--line-strong);border-radius:2px;background:transparent;display:grid;place-items:center;cursor:pointer}
-.theme svg{width:17px;height:17px;stroke:var(--ink);fill:none;stroke-width:1.6}
+.iptabs button b{font-weight:600;font-size:15px;margin-left:6px;color:#C9CED8}
+.iptabs button.on b{color:#fff}
+.theme{flex-shrink:0;width:28px;height:28px;border:1px solid rgba(255,255,255,.35);border-radius:2px;background:transparent;display:grid;place-items:center;cursor:pointer}
+.theme svg{width:13px;height:13px;stroke:#fff;fill:none;stroke-width:1.6}
 .theme .sun{display:none}[data-theme="dark"] .theme .sun{display:block}[data-theme="dark"] .theme .moon{display:none}
 
 /* header */
@@ -83,7 +85,8 @@ h1{font-size:clamp(26px,2.6vw,34px);font-weight:700}
 .kpi .v.em{color:var(--accent)}
 .kpi .s a.klink{color:var(--accent-txt);text-decoration:underline;text-underline-offset:3px}
 .kpi .s a.klink:hover{color:var(--ink)}
-#areas{scroll-margin-top:16px}
+.h2row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.modal.wide{width:min(1180px,96vw)}
 html{scroll-behavior:smooth}
 .kpi .v.warn{color:var(--warn-txt)}
 .kpi .s{font-size:13px;color:var(--sub);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -203,6 +206,26 @@ table.lst,table.dt{width:100%;border-collapse:collapse;font-size:14px}
 .dt td.c{text-align:right;font-weight:600;color:var(--ink)}
 .dt td.c.zero{color:var(--warn-txt)}
 
+/* generic IP view */
+.yrs{display:flex;align-items:flex-end;gap:6px;height:180px;border-bottom:1px solid var(--line);padding-top:8px}
+.yrs div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.yrs i{display:block;width:100%;max-width:34px;background:var(--past)}
+.yrs i.now{background:var(--new)}
+.yrs b{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.yrl{display:flex;gap:6px;margin-top:6px}
+.yrl span{flex:1;text-align:center;font-size:12px;color:var(--sub);min-width:0}
+.kindsum{display:flex;gap:28px;margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+.kindsum div{font-size:14px;color:var(--sub)}
+.kindsum b{display:block;font-size:26px;font-weight:600;color:var(--ink);letter-spacing:-.03em}
+.flag{display:inline-block;margin-left:6px;font-size:12px;font-weight:600;color:var(--warn-txt);border-bottom:1px dashed var(--warn)}
+.gapl{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:14px;color:var(--warn-txt)}
+
+.subtabs{display:inline-flex;margin-top:18px;border:1px solid var(--line-strong);border-radius:2px}
+.subtabs button{background:transparent;border:0;padding:8px 18px;font:500 14px var(--font);color:var(--text);cursor:pointer}
+.subtabs button+button{border-left:1px solid var(--line-strong)}
+.subtabs button.on{background:var(--ink);color:var(--bg);font-weight:700}
+.subtabs button b{margin-left:6px;font-weight:600}
+
 /* footer */
 footer{margin-top:96px;border-top:1px solid var(--line-strong)}
 footer .wrap{display:flex;align-items:center;gap:16px;padding-top:20px;padding-bottom:48px;font-size:13px;color:var(--sub)}
@@ -252,9 +275,8 @@ textarea{min-height:110px;resize:vertical}
 </head>
 <body>
 
-<div class="meta"><div class="wrap"><span>WEMB IP / <span class="yr"></span></span><span>지식재산 현황</span></div></div>
 <header class="nav"><div class="wrap">
-  <div class="logo">WEMB IP<span>지식재산 현황</span></div>
+  <div class="logo"><img src="data:image/png;base64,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" alt="WEMB"><span>지식재산 현황</span></div>
   <nav class="iptabs" id="iptabs" role="tablist"></nav>
   <button class="theme" onclick="toggleTheme()" aria-label="라이트·다크 모드 전환" title="라이트·다크 모드 전환">
     <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
@@ -263,6 +285,7 @@ textarea{min-height:110px;resize:vertical}
 </div></header>
 
 <main>
+<div id="v-patent">
 <div class="wrap head">
   <span class="eyebrow">00 — Patent Portfolio</span>
   <h1>특허 포트폴리오 <span class="em yr"></span></h1>
@@ -301,7 +324,7 @@ textarea{min-height:110px;resize:vertical}
 </div></section>
 
 <section class="sec rv"><div class="wrap">
-  <div class="sec-top"><div><span class="eyebrow">02 — Patent Map</span><h2>특허 맵: 기술영역 × 제품·솔루션</h2></div>
+  <div class="sec-top"><div><span class="eyebrow">02 — Patent Map</span><div class="h2row"><h2>특허 맵: 기술영역 × 제품·솔루션</h2><button class="btn sm noprint" onclick="openModal('mAreas')">기술영역 정의 보기</button></div></div>
     <div class="legend"><span>숫자 = 특허 건수 (진행 중 포함)</span><label class="noprint" style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="showCand" onchange="render()" style="padding:0"> 후보 포함</label></div></div>
   <div class="mx-wrap"><table class="mx" id="mx"></table></div>
 </div></section>
@@ -310,18 +333,14 @@ textarea{min-height:110px;resize:vertical}
   <div class="sec-top"><div><span class="eyebrow">03 — Next Filing</span><h2>다음 출원 방향</h2></div></div>
   <div class="dir" id="dir"></div>
 </div></section>
-
-<section class="sec rv" id="areas"><div class="wrap">
-  <div class="sec-top"><div><span class="eyebrow">04 — Technology Areas</span><h2>기술영역 정의</h2></div></div>
-  <div class="tw"><table class="dt" id="dt"></table></div>
-</div></section>
-
 <section class="sec rv"><div class="wrap">
-  <div class="sec-top"><div><span class="eyebrow">05 — Patent List</span><h2>특허 목록</h2></div>
+  <div class="sec-top"><div><span class="eyebrow">04 — Patent List</span><h2>특허 목록</h2></div>
     <div class="legend"><span><span class="tag inf">점선 밑줄</span> = 추정 매핑 (확정 필요)</span></div></div>
   <div class="tw"><table class="lst" id="lst"></table></div>
   <div class="list-foot noprint"><details class="check" id="check"></details></div>
 </div></section>
+</div>
+<div id="v-ip" hidden></div>
 </main>
 
 <footer><div class="wrap">
@@ -334,6 +353,14 @@ textarea{min-height:110px;resize:vertical}
 
 <div class="ov" id="ov" onclick="closeAll()"></div>
 <div class="drawer" id="drawer"></div>
+
+<div class="modal wide" id="mAreas">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+    <div><span class="eyebrow">Technology Areas</span><h2>기술영역 정의</h2></div>
+    <button class="btn sm ghost" onclick="closeAll()">닫기</button>
+  </div>
+  <div class="tw" style="margin-top:18px"><table class="dt" id="dt"></table></div>
+</div>
 
 <div class="modal" id="mHow">
   <span class="eyebrow">Update</span>
@@ -406,8 +433,10 @@ textarea{min-height:110px;resize:vertical}
 window.SHEET_ROWS=/*SHEET_ROWS*/null;
 
 const KEY='wemb_ip_patent_v4';
+const DEFAULT_IP={"design": [{"kind": "디자인등록", "no": "1", "title": "화상디자인이 표시된 디스플레이 패널 (1)", "status": "등록완료", "dept": "기술연구소", "filed": "2015-06-19", "reg": "2016-03-31", "exp": "2036-03-31", "regNo": "30-0848347", "appNo": "30-2015-0031166", "org": "특허청", "agent": "브레인국제특허", "products": ["TOBIT", "IBSilon", "RENOBIT"], "note": ""}, {"kind": "디자인등록", "no": "2", "title": "화상디자인이 표시된 디스플레이 패널 (2)", "status": "등록완료", "dept": "기술연구소", "filed": "2015-06-19", "reg": "2016-03-31", "exp": "2036-03-31", "regNo": "30-0848348", "appNo": "30-2015-0031174", "org": "특허청", "agent": "브레인국제특허", "products": ["TOBIT", "IBSilon", "RENOBIT"], "note": ""}, {"kind": "디자인등록", "no": "3", "title": "화상디자인이 표시된 디스플레이 패널 (3)", "status": "등록완료", "dept": "기술연구소", "filed": "2015-06-19", "reg": "2016-03-31", "exp": "2036-03-31", "regNo": "30-0848350", "appNo": "30-2015-0031182", "org": "특허청", "agent": "브레인국제특허", "products": ["TOBIT", "IBSilon", "RENOBIT"], "note": ""}, {"kind": "디자인등록", "no": "4", "title": "화상디자인이 표시된 디스플레이 패널 (4)", "status": "등록완료", "dept": "기술연구소", "filed": "2015-06-19", "reg": "2016-07-04", "exp": "2036-07-04", "regNo": "30-0862902", "appNo": "30-2015-0031178", "org": "특허청", "agent": "브레인국제특허", "products": ["TOBIT", "IBSilon", "RENOBIT"], "note": ""}, {"kind": "디자인등록", "no": "5", "title": "화상디자인이 표시된 디스플레이 패널 (5)", "status": "등록완료", "dept": "기술연구소", "filed": "2015-06-19", "reg": "2016-07-04", "exp": "2036-07-04", "regNo": "30-0862903", "appNo": "30-2015-0031179", "org": "특허청", "agent": "브레인국제특허", "products": ["TOBIT", "IBSilon", "RENOBIT"], "note": ""}, {"kind": "디자인등록", "no": "6", "title": "화상디자인이 표시된 디스플레이 패널 (6)", "status": "등록완료", "dept": "기술연구소", "filed": "2015-06-19", "reg": "2016-07-04", "exp": "2036-07-04", "regNo": "30-0862904", "appNo": "30-2015-0031180", "org": "특허청", "agent": "브레인국제특허", "products": ["TOBIT", "IBSilon", "RENOBIT"], "note": ""}], "cert": [{"kind": "GS인증", "no": "1", "title": "TOBIT v5.6", "status": "등록완료", "dept": "기술연구소", "filed": "", "reg": "2009-04-14", "exp": "", "regNo": "09-0059", "appNo": "", "org": "한국정보통신기술협회", "agent": "", "products": ["TOBIT"], "note": "3년 갱신 필요"}, {"kind": "GS인증", "no": "2", "title": "모빗(MOBIT) v2.0", "status": "등록완료", "dept": "기술연구소", "filed": "", "reg": "2013-07-08", "exp": "", "regNo": "13-0147", "appNo": "", "org": "한국정보통신기술협회", "agent": "", "products": ["MOBIT"], "note": "3년 갱신 필요"}, {"kind": "GS인증", "no": "3", "title": "에스피피(SPP) v2.0", "status": "등록완료", "dept": "기술연구소", "filed": "", "reg": "2013-08-08", "exp": "", "regNo": "13-0182", "appNo": "", "org": "한국정보통신기술협회", "agent": "", "products": ["SPP"], "note": "3년 갱신 필요"}, {"kind": "GS인증", "no": "4", "title": "입실론(IBSilon) v1.0", "status": "등록완료", "dept": "기술연구소", "filed": "", "reg": "2013-11-25", "exp": "", "regNo": "13-0267", "appNo": "", "org": "한국정보통신기술협회", "agent": "", "products": ["IBSilon"], "note": "3년 갱신 필요"}, {"kind": "GS인증", "no": "5", "title": "레노빗(RENOBIT) v2.5", "status": "등록완료", "dept": "기술연구소", "filed": "", "reg": "2020-11-30", "exp": "", "regNo": "20-0558", "appNo": "", "org": "한국정보통신기술협회", "agent": "", "products": ["RENOBIT"], "note": "3년 갱신 필요"}, {"kind": "GS인증", "no": "6", "title": "브릿지엑스(BridgeX) v5.0.0", "status": "등록완료", "dept": "기술연구소", "filed": "", "reg": "2022-05-02", "exp": "", "regNo": "22-0206", "appNo": "", "org": "한국정보통신기술협회", "agent": "", "products": ["BridgeX"], "note": "3년 갱신 필요"}, {"kind": "제품시험인증", "no": "1", "title": "[V&V인증] 레노빗(RENOBIT) v2.0", "status": "등록완료", "dept": "기술연구소", "filed": "", "reg": "2019-06-26", "exp": "", "regNo": "BT-B-19-0043", "appNo": "", "org": "한국정보통신기술협회", "agent": "", "products": ["RENOBIT"], "note": ""}, {"kind": "제품시험인증", "no": "2", "title": "[TTA인증] RENOBIT SmartCity (스마트시티 통합플랫폼)", "status": "등록완료", "dept": "기술연구소", "filed": "", "reg": "2022-01-26", "exp": "", "regNo": "TTA-C-22-003", "appNo": "", "org": "한국정보통신기술협회", "agent": "", "products": ["RENOBIT"], "note": ""}, {"kind": "제품시험인증", "no": "3", "title": "혁신제품 지정 인증서 (RAM 플랫폼 철도차량 유지보수)", "status": "등록완료", "dept": "기술연구소", "filed": "", "reg": "2021-01-29", "exp": "", "regNo": "제 2021-112호", "appNo": "", "org": "조달청", "agent": "", "products": ["RENOBIT"], "note": ""}], "copyright": [{"kind": "컴퓨터 프로그램 저작물", "no": "1", "title": "TOBIT (Ver. 5.5)", "status": "등록완료", "dept": "기술연구소", "filed": "", "reg": "2007-06-26", "exp": "", "regNo": "S-2007-003214-2", "appNo": "", "org": "한국저작권위원회", "agent": "", "products": ["TOBIT"], "note": "(최초) 2007.06.26 / 2013.03.25 주소 등록 변경"}, {"kind": "컴퓨터 프로그램 저작물", "no": "2", "title": "Xeniview (Ver. 5.5)", "status": "등록완료", "dept": "기술연구소", "filed": "", "reg": "2013-03-25", "exp": "", "regNo": "S-2007-003215-3", "appNo": "", "org": "한국저작권위원회", "agent": "", "products": ["Xeniview"], "note": "(최초) 2007.06.26 Xenian(Ver. 5.5)등록 / 2012.12.11 Xeniview(Ver. 5.5) 제호변경 / 2013.03.25 주소등록 변경"}, {"kind": "컴퓨터 프로그램 저작물", "no": "3", "title": "MOBIT for Android (Ver. 1.2)", "status": "등록완료", "dept": "기술연구소", "filed": "", "reg": "2013-03-25", "exp": "", "regNo": "C-2013-000710", "appNo": "", "org": "한국저작권위원회", "agent": "", "products": ["MOBIT"], "note": "(최초) 2013.01.10"}, {"kind": "컴퓨터 프로그램 저작물", "no": "4", "title": "MOBIT for iPhone (Ver. 1.2)", "status": "등록완료", "dept": "기술연구소", "filed": "", "reg": "2013-03-25", "exp": "", "regNo": "C-2013-000711", "appNo": "", "org": "한국저작권위원회", "agent": "", "products": ["MOBIT"], "note": ""}, {"kind": "컴퓨터 프로그램 저작물", "no": "5", "title": "MOBIT Enterprise Server (Ver. 1.2)", "status": "등록완료", "dept": "기술연구소", "filed": "", "reg": "2013-03-25", "exp": "", "regNo": "C-2013-000712", "appNo": "", "org": "한국저작권위원회", "agent": "", "products": ["MOBIT"], "note": ""}, {"kind": "컴퓨터 프로그램 저작물", "no": "6", "title": "MOBIT Interface Server (Ver. 1.2)", "status": "등록완료", "dept": "기술연구소", "filed": "", "reg": "2013-03-25", "exp": "", "regNo": "C-2013-000713", "appNo": "", "org": "한국저작권위원회", "agent": "", "products": ["MOBIT"], "note": ""}, {"kind": "컴퓨터 프로그램 저작물", "no": "7", "title": "3차원 통합관제 UI 프로그램", "status": "등록완료", "dept": "기술연구소", "filed": "", "reg": "2013-03-25", "exp": "", "regNo": "C-2012-009692-2", "appNo": "", "org": "한국저작권위원회", "agent": "", "products": ["RENOBIT", "IBSilon"], "note": ""}, {"kind": "컴퓨터 프로그램 저작물", "no": "8", "title": "TIM (티아이엠)", "status": "등록완료", "dept": "기술연구소", "filed": "", "reg": "2016-06-27", "exp": "", "regNo": "C-2016-015634", "appNo": "", "org": "한국저작권위원회", "agent": "", "products": ["TIM"], "note": ""}, {"kind": "컴퓨터 프로그램 저작물", "no": "9", "title": "SPP (에스피피)", "status": "등록완료", "dept": "기술연구소", "filed": "", "reg": "2016-08-23", "exp": "", "regNo": "C-2016-020516", "appNo": "", "org": "한국저작권위원회", "agent": "", "products": ["SPP"], "note": ""}, {"kind": "컴퓨터 프로그램 저작물", "no": "10", "title": "BridgeX v5.0.0", "status": "등록완료", "dept": "기술연구소", "filed": "", "reg": "2022-04-11", "exp": "", "regNo": "C-2022-016542", "appNo": "", "org": "한국저작권위원회", "agent": "", "products": ["BridgeX"], "note": ""}, {"kind": "컴퓨터 프로그램 저작물", "no": "11", "title": "RENOBIT (레노빗)", "status": "등록완료", "dept": "기술연구소", "filed": "", "reg": "2022-08-22", "exp": "", "regNo": "C-2022-032537", "appNo": "", "org": "한국저작권위원회", "agent": "", "products": ["RENOBIT"], "note": ""}, {"kind": "컴퓨터 프로그램 저작물", "no": "12", "title": "TIM+", "status": "등록완료", "dept": "기술연구소", "filed": "", "reg": "2025-04-16", "exp": "", "regNo": "C-2025-014304", "appNo": "", "org": "한국저작권위원회", "agent": "", "products": ["TIM+"], "note": ""}, {"kind": "컴퓨터 프로그램 저작물", "no": "13", "title": "데이터 표준화 통합 관리 프로그램", "status": "등록완료", "dept": "기술연구소", "filed": "", "reg": "2026-11-11", "exp": "", "regNo": "C-2026-058834", "appNo": "", "org": "한국저작권위원회", "agent": "", "products": ["BITHUB"], "note": ""}, {"kind": "컴퓨터 프로그램 저작물", "no": "14", "title": "AI 비전 및 데이터 통합 기반 운영 관리 프로그램", "status": "등록완료", "dept": "기술연구소", "filed": "", "reg": "2026-11-11", "exp": "", "regNo": "C-2026-058835", "appNo": "", "org": "한국저작권위원회", "agent": "", "products": ["mROBIT"], "note": ""}, {"kind": "컴퓨터 프로그램 저작물", "no": "15", "title": "웹 기반 도면 저작 프로그램", "status": "등록완료", "dept": "기술연구소", "filed": "", "reg": "2026-11-11", "exp": "", "regNo": "C-2026-058832", "appNo": "", "org": "한국저작권위원회", "agent": "", "products": ["EPnID"], "note": ""}, {"kind": "컴퓨터 프로그램 저작물", "no": "16", "title": "AI 기반 P&ID 및 SLD 도면 인식 프로그램", "status": "등록완료", "dept": "기술연구소", "filed": "", "reg": "2026-11-11", "exp": "", "regNo": "C-2026-058833", "appNo": "", "org": "한국저작권위원회", "agent": "", "products": ["drawDX"], "note": ""}]};
+
 const DEFAULT={
- meta:{year:2026,base:'2026-11-17',source:'00_WEMB_IP_현황관리 › 전체목록'},
+ meta:{year:2026,base:'2026-11-20',source:'00_WEMB_IP_현황관리 › 전체목록'},
  products:[
   ['플랫폼','TIM+'],['플랫폼','RENOBIT'],['플랫폼','BITHUB'],['플랫폼','EPnID'],['플랫폼','drawDX'],['플랫폼','TOBIT SPA'],
   ['솔루션','IBSilon'],['솔루션','eCOBIT'],['솔루션','mROBIT'],['솔루션','eQUBIT'],['솔루션','seCUBIT'],['솔루션','LOBIT'],['솔루션','SABIT'],['솔루션','FABIT'],['솔루션','REBIT'],['솔루션','TOBIT'],['솔루션','BIZBIT'],['솔루션','SPP'],
@@ -456,27 +485,35 @@ const DEFAULT={
   {no:'20',title:'인터뷰 발화 기반 요구사항 그래프 모델의 증분 갱신 및 다중 산출물 실시간 동기화 방법 및 그 장치',status:'출원완료',dept:'미래전략',filed:'2026-11-12',reg:'',regNo:'',appNo:'10-2026-0225642',products:['AI BOX Discovery'],domains:['D17'],mapping:'confirmed',note:''},
   {no:'21',title:'폐쇄망 환경에서 고객 환경 프로파일 기반 솔루션 및 에이전트의 자기 구성을 수행하는 어플라이언스 장치 및 그 방법',status:'출원완료',dept:'미래전략',filed:'2026-11-12',reg:'',regNo:'',appNo:'10-2026-0225643',products:['AI BOX'],domains:['D18'],mapping:'confirmed',note:''},
   {no:'22',title:'(공동출원) 이기종 인프라 자원 가시성 확보 및 비용 최적화를 위한 AI 에이전트 기반 지능형 통합관제 방법 및 시스템',status:'출원중',dept:'미래전략',filed:'',reg:'',regNo:'',appNo:'',products:['RENOBIT','BITHUB'],domains:['D11','D13'],mapping:'confirmed',note:'NH농협은행 공동출원'},
-  {no:'',title:'mROBIT 온톨로지 기반 설비 지식그래프 (가칭)',status:'후보',dept:'미래전략',filed:'',reg:'',regNo:'',appNo:'',products:['mROBIT'],domains:['D03'],mapping:'inferred',note:'온톨로지 MVP 연계, 명세서 작성 중'},
-  {no:'',title:'OmniDraft 도면 인텔리전스 플랫폼 BM 특허 (3건 묶음, 가칭)',status:'후보',dept:'미래전략',filed:'',reg:'',regNo:'',appNo:'',products:['EPnID','drawDX'],domains:['D04'],mapping:'inferred',note:'SLD+PNID, TAG ID 포괄. 변리사 전달 단계'},
+  {no:'23',title:'(가칭) TAG ID가 상이하거나 없는 복수 도면의 설비 객체를 동일 실체로 판정하여 통합 식별자를 부여하는 방법 및 시스템',status:'출원중',dept:'미래전략',filed:'',reg:'',regNo:'',appNo:'',products:['EPnID','drawDX','mROBIT'],domains:['D04','D02'],mapping:'confirmed',note:''},
+  {no:'24',title:'(가칭) 도면의 반복·다상 표기를 해석하여 계층형 TAG ID가 부여된 설비 인스턴스를 생성하고 계측 채널에 결합하는 방법 및 시스템',status:'출원중',dept:'미래전략',filed:'',reg:'',regNo:'',appNo:'',products:['EPnID','drawDX','mROBIT'],domains:['D04','D01'],mapping:'confirmed',note:''},
+  {no:'25',title:'(가칭) 도면 유래 연결 그래프를 물리 제약과 운영 신호로 검증·교정하는 방법 및 시스템',status:'출원중',dept:'미래전략',filed:'',reg:'',regNo:'',appNo:'',products:['EPnID','drawDX','mROBIT'],domains:['D04','D03'],mapping:'confirmed',note:''},
+  {no:'26',title:'(가칭) 온톨로지 기반 산업설비 알람 영향도 및 운영정비 지침',status:'출원중',dept:'미래전략',filed:'',reg:'',regNo:'',appNo:'',products:['mROBIT'],domains:['D03','D08','D14'],mapping:'confirmed',note:''},
   {no:'',title:'현재 기준 과거·미래 이벤트 타임라인 UI (가칭)',status:'후보',dept:'미래전략',filed:'',reg:'',regNo:'',appNo:'',products:['AI BOX'],domains:['D08','D06'],mapping:'inferred',note:'아이디어 단계'}
  ]
 };
 
 /* 상단 IP 메뉴 — 시트 '구분' 값과 매칭. GS인증 + 제품시험인증은 '제품인증'으로 통합 */
 const IP_TABS=[
- {name:'특허',keys:['특허'],n:22,on:1},
- {name:'디자인등록',keys:['디자인등록'],n:6},
- {name:'상표',keys:['상표'],n:19},
- {name:'제품인증',keys:['GS인증','제품시험인증'],n:9},
- {name:'저작물',keys:['컴퓨터 프로그램 저작물','저작물'],n:16},
- {name:'수상',keys:['수상'],n:13},
- {name:'인증서·확인서',keys:['등록/인증','인증서/확인서'],n:16},
- {name:'조달등록',keys:['나라장터등록','조달등록'],n:4}
+ {key:'patent',name:'특허',keys:['특허']},
+ {key:'design',name:'디자인등록',keys:['디자인등록'],eye:'Design Registration',title:'디자인등록 현황'},
+ {key:'cert',name:'제품인증',keys:['GS인증','제품시험인증'],eye:'Product Certification',title:'제품인증 현황'},
+ {key:'copyright',name:'저작물',keys:['컴퓨터 프로그램 저작물','저작물'],eye:'Program Copyright',title:'프로그램 저작물 현황'}
 ];
+let cur='patent', sub='GS인증';
+const CERT_SUBS=[{k:'GS인증',h:'cert',eye:'GS Certification'},{k:'제품시험인증',h:'cert-test',eye:'Product Test Certification'}];
 const STATUSES=['등록완료','심사중','출원완료','출원중','후보','포기·소멸'];
 let S=load(), tab='this', editIdx=-1, delArmed=false, resetArmed=false, syncErr='';
-if(!S.ipCounts)S.ipCounts=Object.fromEntries(IP_TABS.map(t=>[t.name,t.n]));
 
+function migrate(){
+ if(!S.ip)S.ip=clone(DEFAULT_IP);
+ ['design','cert','copyright'].forEach(k=>{if(!S.ip[k])S.ip[k]=clone(DEFAULT_IP[k])});
+ const dp=no=>DEFAULT.patents.find(p=>p.no===no);
+ S.patents.forEach(p=>{if(p.no&&!p.domains.length){const d=dp(p.no);if(d)p.domains=d.domains.slice()}});
+ ['23','24','25','26'].forEach(no=>{if(!S.patents.some(p=>p.no===no)){const d=dp(no);if(d)S.patents.push(clone(d))}});
+ S.patents=S.patents.filter(p=>!(isCand(p)&&/OmniDraft|온톨로지 기반 설비 지식그래프/.test(p.title)));
+ if(S.meta.base<DEFAULT.meta.base)S.meta.base=DEFAULT.meta.base;
+}
 function clone(o){return JSON.parse(JSON.stringify(o))}
 function load(){try{const t=localStorage.getItem(KEY);if(t)return JSON.parse(t)}catch(e){}return clone(DEFAULT)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -508,10 +545,87 @@ function render(){
  $('srcName').textContent=S.meta.source;
  $('syncErr').textContent=syncErr;
  const s=stats();
- IP_TABS[0].n=s.L.length;
- $('iptabs').innerHTML=IP_TABS.map(t=>`<button class="${t.on?'on':''}" ${t.on?'aria-selected="true"':'disabled title="준비중"'}>${t.name}<b>${t.on?s.L.length:(S.ipCounts[t.name]??'')}</b></button>`).join('');
+ $('iptabs').innerHTML=IP_TABS.map(t=>`<button class="${cur===t.key?'on':''}" role="tab" aria-selected="${cur===t.key}" onclick="setTab('${t.key}')">${t.name}<b>${t.key==='patent'?s.L.length:(S.ip[t.key]||[]).length}</b></button>`).join('');
+ $('v-patent').hidden=cur!=='patent'; $('v-ip').hidden=cur==='patent';
+ if(cur!=='patent'){renderIP(cur);return}
  renderKPI(s);renderPipe();renderCov(s);renderMx();renderDir(s);renderList();renderCheck(s);renderDomains(s);
  $('ftL').textContent=`특허 ${s.L.length}건 · 시트 기준일 ${fmtD(S.meta.base)}`;
+}
+
+function setTab(k){cur=k;try{history.replaceState(null,'',k==='patent'?location.pathname:'#'+k)}catch(e){location.hash=k}render();window.scrollTo(0,0)}
+function readHash(){let h=location.hash.slice(1);const c=CERT_SUBS.find(x=>x.h===h);if(c){sub=c.k;h='cert'}cur=IP_TABS.some(t=>t.key===h)?h:'patent'}
+window.addEventListener('hashchange',()=>{readHash();render()});
+
+/* 디자인등록 · 제품인증 · 저작물 공통 화면 */
+function renderIP(key){
+ const t0=IP_TABS.find(x=>x.key===key), isCert=key==='cert';
+ const ALL=(S.ip[key]||[]).slice(), A=ALL, t=t0;
+ const KN=k=>k==='제품시험인증'?'품질·성능 인증':k;
+ const ry2=p=>p.reg?Number(String(p.reg).slice(0,4)):null;
+ const reg=A.filter(p=>p.status==='등록완료'), pend=A.filter(p=>p.status!=='등록완료');
+ const nowY=A.filter(p=>p.status==='등록완료'&&ry2(p)===Y()), past=reg.filter(p=>ry2(p)&&ry2(p)<Y());
+ const main=S.products.filter(p=>p.group!=='신사업');
+ const has=n=>A.some(p=>p.products.includes(n));
+ const miss=main.filter(p=>!has(p.name));
+ const today=new Date();
+ const gsA=A.filter(p=>p.kind==='GS인증'), genA=A.filter(p=>p.kind!=='GS인증');
+ const k=isCert?[
+  {l:'총 제품인증',v:A.length,u:'건',sub:`GS ${gsA.length} · 품질·성능 ${genA.length}`},
+  {l:'GS인증',v:gsA.length,u:'건',sub:`${[...new Set(gsA.flatMap(p=>p.products))].length}개 제품 · TTA 발급`},
+  {l:'품질·성능 인증',v:genA.length,u:'건',sub:'V&V · TTA · 혁신제품 등'},
+  {l:`${Y()} 등록`,v:nowY.length,u:'건',sub:`${Y()}년 등록일 기준`,c:'em'},
+  {l:'연결 제품',v:main.length-miss.length,u:'/'+main.length,sub:'플랫폼·솔루션 기준'}
+ ]:[
+  {l:`총 ${t.name}`,v:A.length,u:'건',sub:`등록 ${reg.length} · 진행 ${pend.length}`},
+  {l:`기존 등록 (~${Y()-1})`,v:past.length,u:'건',sub:'합계 관리'},
+  {l:`${Y()} 등록`,v:nowY.length,u:'건',sub:`${Y()}년 등록일 기준`,c:'em'},
+  {l:'연결 제품',v:main.length-miss.length,u:'/'+main.length,sub:'플랫폼·솔루션 기준'},
+  {l:'미보유 제품',v:miss.length,u:'종',sub:'플랫폼·솔루션 중',c:'warn'}
+ ];
+ // products incl. ones outside the product list
+ const extra=[...new Set(A.flatMap(p=>p.products))].filter(n=>!S.products.some(x=>x.name===n));
+ const rows=[...S.products.filter(p=>p.group!=='신사업'),...extra.map(n=>({name:n,group:'기타'}))].map(pr=>{const a=A.filter(p=>p.products.includes(pr.name));return {pr,n:a.length,past:a.filter(p=>ry2(p)&&ry2(p)<Y()).length,nw:a.filter(p=>ry2(p)===Y()).length,pd:a.filter(p=>p.status!=='등록완료').length}});
+ const mx=Math.max(1,...rows.map(r=>r.n)); rows.sort((a,b)=>b.n-a.n);
+ const years={};reg.forEach(p=>{const y=ry2(p);if(y)years[y]=(years[y]||0)+1});
+ const ys=Object.keys(years).map(Number).sort((a,b)=>a-b), ym=Math.max(1,...Object.values(years));
+ const kinds={};A.forEach(p=>kinds[p.kind]=(kinds[p.kind]||0)+1);
+ const hasExp=A.some(p=>p.exp), multiKind=Object.keys(kinds).length>1;
+ const yk=p=>ry2(p)||9999;
+ const L=A.sort((x,y)=>(x.reg||'9999').localeCompare(y.reg||'9999')||(Number(x.no)||0)-(Number(y.no)||0));
+ $('v-ip').innerHTML=`
+ <div class="wrap head">
+  <span class="eyebrow">00 — ${esc(t.eye)}</span>
+  <h1>${esc(t.title)} <span class="em">${Y()}</span></h1>
+  <div class="metarow">
+   <span class="basebox">시트 기준일 ${fmtD(S.meta.base)}</span>
+   <span>원본 ${esc(S.meta.source)}</span>
+   <span class="sync-err">${esc(syncErr)}</span>
+   <div class="menu noprint"><button class="btn sm" onclick="openModal('mSync')">시트 연동</button> <button class="btn sm ghost" onclick="openModal('mImport')">시트 붙여넣기</button></div>
+  </div>
+  <div class="kpis">${k.map((x,i)=>`<div class="kpi ${i?'g':''}"><div class="l">${x.l}</div><span class="v ${x.c||''}">${x.v}<small>${x.u}</small></span><div class="s">${x.sub}</div></div>`).join('')}</div>
+ </div>
+ <section class="sec rv in"><div class="wrap">
+  <div class="sec-top"><div><span class="eyebrow">01 — Coverage</span><h2>제품·솔루션별 보유 현황</h2></div></div>
+  <div class="grid2">
+   <div><p class="h3">제품·솔루션별 보유</p>
+    <div class="legend"><span><i class="sw past"></i>기존 등록</span><span><i class="sw new"></i>${Y()} 등록</span><span><i class="sw pend"></i>진행 중</span></div>
+    <div class="cov">${rows.filter(r=>r.n).map(r=>`<div class="cr ${r.n?'':'zero'}"><div class="nm">${esc(r.pr.name)}<small>${esc(r.pr.group)}</small></div><div class="bar">${r.past?`<span class="b1" style="width:${r.past/mx*100}%"></span>`:''}${r.nw?`<span class="b2" style="width:${r.nw/mx*100}%"></span>`:''}${r.pd?`<span class="b3" style="width:${r.pd/mx*100}%"></span>`:''}</div><div class="c">${r.n}</div></div>`).join('')}</div>
+   </div>
+   <div><p class="h3">연도별 등록</p>
+    <div class="yrs">${ys.map(y=>`<div><b>${years[y]}</b><i class="${y===Y()?'now':''}" style="height:${years[y]/ym*140}px"></i></div>`).join('')}</div>
+    <div class="yrl">${ys.map(y=>`<span>${y}</span>`).join('')}</div>
+    ${multiKind?`<div class="kindsum">${Object.entries(kinds).map(([n,c])=>`<div><b>${c}</b>${esc(KN(n))}</div>`).join('')}</div>`:''}
+    ${miss.length?`<p class="h3" style="margin-top:28px">미보유 플랫폼·솔루션</p><div class="gapl">${miss.map(p=>`<span>${esc(p.name)}</span>`).join('')}</div>`:''}
+   </div>
+  </div>
+ </div></section>
+ <section class="sec rv in"><div class="wrap">
+  <div class="sec-top"><div><span class="eyebrow">02 — List</span><h2>${esc(t.name)} 목록</h2></div></div>
+  ${(isCert?[['GS인증',gsA],['품질·성능 인증',genA]]:[[null,A]]).map(([hd,G])=>{const L=G.slice().sort((x,y)=>(x.reg||'9999').localeCompare(y.reg||'9999')||(Number(x.no)||0)-(Number(y.no)||0));const multiKind=false;return `${hd?`<p class="h3" style="margin-top:${hd==='GS인증'?0:40}px">${hd} <span style="color:var(--sub);font-weight:500">${G.length}건</span></p>`:''}<div class="tw"><table class="lst"><tr><th>NO</th>${multiKind?'<th>구분</th>':''}<th>명칭</th><th>상태</th>${A.some(p=>p.filed)?'<th>출원일</th>':''}<th>등록일</th>${hasExp?'<th>만료일</th>':''}<th>등록번호</th><th>기관</th><th>연결 제품·솔루션</th></tr>
+  ${L.map((p,i)=>{const yend=L[i+1]&&yk(L[i+1])!==yk(p);const cls=ry2(p)===Y()?'new':p.status==='등록완료'?'reg':'';return `<tr class="${yend?'yend':''}"><td>${esc(p.no)}</td>${multiKind?`<td style="white-space:nowrap">${esc(p.kind)}</td>`:''}<td class="ttl">${esc(p.title)}${p.note&&!/갱신/.test(p.note)?`<small>${esc(p.note)}</small>`:''}</td><td><span class="st ${cls}">${esc(p.status)}</span></td>${A.some(x=>x.filed)?`<td>${fmtD(p.filed)||'-'}</td>`:''}<td>${fmtD(p.reg)||'-'}</td>${hasExp?`<td>${fmtD(p.exp)||'-'}</td>`:''}<td style="white-space:nowrap">${esc(p.regNo||p.appNo||'-')}</td><td>${esc(p.org||'-')}</td><td><div class="tags">${p.products.map(n=>`<span class="tag">${esc(n)}</span>`).join('')||'-'}</div></td></tr>`}).join('')}
+  </table></div>`}).join('')}
+ </div></section>`;
+ $('ftL').textContent=`${t.name} ${A.length}건 · 시트 기준일 ${fmtD(S.meta.base)}`;
 }
 
 function renderKPI(s){
@@ -519,8 +633,8 @@ function renderKPI(s){
   {l:'총 특허',v:s.L.length,u:'건',sub:`등록 ${s.reg.length} · 출원·심사 ${s.pend.length}`},
   {l:`기존 등록 (~${Y()-1})`,v:s.past.length,u:'건',sub:'합계 관리'},
   {l:`${Y()} 등록`,v:s.nr.length,u:'건',sub:`${Y()}년 등록일 기준`,c:'em'},
-  {l:`${Y()} 출원`,v:s.filedY.length,u:'건',sub:s.noDate.length?`공동출원 진행 ${s.noDate.length}건 별도`:`${Y()}년 출원일 기준`,c:'em'},
-  {l:'기술 공백',v:s.dGap.length,u:'개',sub:`<a class="klink" href="#areas">${S.domains.length}개 기술영역</a> 중`,c:'warn'}
+  {l:`${Y()} 출원`,v:s.filedY.length,u:'건',sub:s.noDate.length?`출원일 미기재 진행 ${s.noDate.length}건 별도`:`${Y()}년 출원일 기준`,c:'em'},
+  {l:'기술 공백',v:s.dGap.length,u:'개',sub:`<a class="klink" href="#" onclick="openModal('mAreas');return false">${S.domains.length}개 기술영역</a> 중`,c:'warn'}
  ];
  $('kpis').innerHTML=k.map((x,i)=>`<div class="kpi ${i?'g':''}"><div class="l">${x.l}</div><span class="v ${x.c||''}">${x.v}<small>${x.u}</small></span><div class="s">${x.sub}</div></div>`).join('');
 }
@@ -664,13 +778,13 @@ function saveSettings(){
  S.meta.year=Number($('sYr').value)||S.meta.year;S.meta.base=$('sBase').value.trim()||S.meta.base;
  save();closeAll();render();
 }
-function askReset(){if(!resetArmed){resetArmed=true;$('sMsg').textContent='한 번 더 누르면 브라우저에 저장된 수정 내용을 모두 지우고 처음 데이터로 돌아갑니다.';return}S=clone(DEFAULT);S.ipCounts=Object.fromEntries(IP_TABS.map(t=>[t.name,t.n]));save();closeAll();render()}
+function askReset(){if(!resetArmed){resetArmed=true;$('sMsg').textContent='한 번 더 누르면 브라우저에 저장된 수정 내용을 모두 지우고 처음 데이터로 돌아갑니다.';return}S=clone(DEFAULT);migrate();save();closeAll();render()}
 
 /* import / export */
 function dl(name,txt,type){const b=new Blob([txt],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function stamp(){const d=new Date();return d.getFullYear()+pad2(d.getMonth()+1)+pad2(d.getDate())}
 function exportJSON(){dl(`${stamp()}_WEMB_IP_특허_데이터.json`,JSON.stringify(S,null,1),'application/json')}
-function importJSON(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.patents||!o.products||!o.domains)throw 0;S=o;if(!S.ipCounts)S.ipCounts=Object.fromEntries(IP_TABS.map(t=>[t.name,t.n]));save();syncErr='';render()}catch(e){syncErr='이 화면에서 저장한 JSON이 아닙니다';render()}inp.value=''};r.readAsText(f)}
+function importJSON(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.patents||!o.products||!o.domains)throw 0;S=o;migrate();save();syncErr='';render()}catch(e){syncErr='이 화면에서 저장한 JSON이 아닙니다';render()}inp.value=''};r.readAsText(f)}
 function csvCell(v){v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
 function exportCSV(){
  const h=['구분','NO','명칭 / 브랜드명','진행상태','주관부서','출원일','등록일','등록번호','출원번호','연결 솔루션','기술영역','매핑구분','비고'];
@@ -695,13 +809,14 @@ function importRows(rows){
  const hi=rows.findIndex(r=>r.some(c=>cl(c)==='구분')&&r.some(c=>cl(c).includes('명칭')));
  if(hi<0)return {err:'머리글 행(구분, NO, 명칭…)을 찾지 못했습니다'};
  const H=rows[hi].map(cl), col=n=>H.findIndex(h=>h.includes(n));
- const C={g:col('구분'),no:H.indexOf('NO'),ti:col('명칭'),st:col('진행상태'),de:col('주관부서'),fi:col('출원일'),re:col('등록일'),rn:col('등록번호'),ap:col('출원번호'),pr:col('연결 솔루션'),dm:col('기술영역'),mp:col('매핑구분'),nt:col('비고')};
+ const C={g:col('구분'),no:H.indexOf('NO'),ti:col('명칭'),st:col('진행상태'),de:col('주관부서'),fi:col('출원일'),re:col('등록일'),ex:col('만료'),og:col('등록기관'),rn:col('등록번호'),ap:col('출원번호'),pr:col('연결 솔루션'),dm:col('기술영역'),mp:col('매핑구분'),nt:col('비고')};
  const dt=s=>{s=cl(s).replace(/\s/g,'').replace(/\./g,'-').replace(/-$/,'');return /^\d{4}-\d{1,2}-\d{1,2}$/.test(s)?s.split('-').map((x,i)=>i?x.padStart(2,'0'):x).join('-'):s};
  const v=(r,k)=>C[k]>=0?cl(r[C[k]]):'';
- let up=0,add=0;const newP=[],cnt={};
+ let up=0,add=0;const newP=[],cnt={},ipNew={design:[],cert:[],copyright:[]};
+ const ipKey=g=>({'디자인등록':'design','GS인증':'cert','제품시험인증':'cert','컴퓨터 프로그램 저작물':'copyright','저작물':'copyright'})[g];
  rows.slice(hi+1).forEach(r=>{
   const g=v(r,'g');
-  if(g&&v(r,'ti')){const t=IP_TABS.find(t=>t.keys.includes(g));if(t)cnt[t.name]=(cnt[t.name]||0)+1}
+  const ik=ipKey(g);if(ik&&v(r,'ti')){ipNew[ik].push({kind:g,no:v(r,'no'),title:v(r,'ti'),status:v(r,'st'),dept:v(r,'de'),filed:C.fi>=0?dt(r[C.fi]):'',reg:C.re>=0?dt(r[C.re]):'',exp:C.ex>=0?dt(r[C.ex]):'',regNo:v(r,'rn'),appNo:v(r,'ap'),org:v(r,'og'),agent:'',products:v(r,'pr').split(/[,/]/).map(x=>x.trim()).filter(Boolean),note:v(r,'nt').replace(/\s*\n\s*/g,' / ')});return}
   if(g!=='특허'&&g!=='특허후보')return;
   const title=v(r,'ti');if(!title)return;
   const no=v(r,'no'), cand=g==='특허후보';
@@ -718,7 +833,8 @@ function importRows(rows){
   const mp=v(r,'mp');if(mp)p.mapping=mp==='추정'?'inferred':'confirmed';
   if(isNew){S.patents.push(p);add++}else up++;
  });
- IP_TABS.forEach(t=>{if(cnt[t.name])S.ipCounts[t.name]=cnt[t.name]});
+ if(!S.ip)S.ip={};Object.entries(ipNew).forEach(([k2,a2])=>{if(a2.length)S.ip[k2]=a2});
+ migrate();
  const m=cl((rows[0]||[])[0]).match(/(\d{4})[.\-](\d{1,2})[.\-](\d{1,2})/);
  if(m)S.meta.base=`${m[1]}-${pad2(m[2])}-${pad2(m[3])}`;
  save();return {up,add,newP};
@@ -745,6 +861,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 
 (function init(){
  try{if(localStorage.getItem(KEY+'_theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}
+ migrate();save();readHash();
  if(Array.isArray(window.SHEET_ROWS)){const r=importRows(window.SHEET_ROWS);if(r.err)syncErr='시트 연동 실패 · '+r.err}
  render();
  if(!Array.isArray(window.SHEET_ROWS)){let u='';try{u=localStorage.getItem(KEY+'_url')||''}catch(e){}if(u)fetchSync(u)}
