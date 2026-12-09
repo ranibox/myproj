@@ -551,16 +551,15 @@ function render(){
  $('ftL').textContent=`특허 ${s.L.length}건 · 시트 기준일 ${fmtD(S.meta.base)}`;
 }
 
-function setTab(k){cur=k;try{history.replaceState(null,'',k==='patent'?location.pathname:'#'+(k==='cert'?CERT_SUBS.find(x=>x.k===sub).h:k))}catch(e){location.hash=k}render();window.scrollTo(0,0)}
-function setSub(k){sub=k;try{history.replaceState(null,'','#'+CERT_SUBS.find(x=>x.k===k).h)}catch(e){}render()}
+function setTab(k){cur=k;try{history.replaceState(null,'',k==='patent'?location.pathname:'#'+k)}catch(e){location.hash=k}render();window.scrollTo(0,0)}
 function readHash(){let h=location.hash.slice(1);const c=CERT_SUBS.find(x=>x.h===h);if(c){sub=c.k;h='cert'}cur=IP_TABS.some(t=>t.key===h)?h:'patent'}
 window.addEventListener('hashchange',()=>{readHash();render()});
 
 /* 디자인등록 · 제품인증 · 저작물 공통 화면 */
 function renderIP(key){
  const t0=IP_TABS.find(x=>x.key===key), isCert=key==='cert';
- const ALL=(S.ip[key]||[]).slice(), A=isCert?ALL.filter(p=>p.kind===sub):ALL;
- const t=isCert?{...t0,name:sub,title:sub+' 현황',eye:CERT_SUBS.find(x=>x.k===sub).eye}:t0;
+ const ALL=(S.ip[key]||[]).slice(), A=ALL, t=t0;
+ const KN=k=>k==='제품시험인증'?'일반인증':k;
  const ry2=p=>p.reg?Number(String(p.reg).slice(0,4)):null;
  const reg=A.filter(p=>p.status==='등록완료'), pend=A.filter(p=>p.status!=='등록완료');
  const nowY=A.filter(p=>p.status==='등록완료'&&ry2(p)===Y()), past=reg.filter(p=>ry2(p)&&ry2(p)<Y());
@@ -569,12 +568,19 @@ function renderIP(key){
  const miss=main.filter(p=>!has(p.name));
  const today=new Date();
  const gsOld=p=>p.kind==='GS인증'&&p.reg&&(new Date(p.reg).getTime()+3*365.25*864e5)<today.getTime();
- const k=[
+ const gsA=A.filter(p=>p.kind==='GS인증'), genA=A.filter(p=>p.kind!=='GS인증');
+ const k=isCert?[
+  {l:'총 제품인증',v:A.length,u:'건',sub:`GS ${gsA.length} · 일반 ${genA.length}`},
+  {l:'GS인증',v:gsA.length,u:'건',sub:`${[...new Set(gsA.flatMap(p=>p.products))].length}개 제품 · TTA 발급`},
+  {l:'일반인증',v:genA.length,u:'건',sub:'V&V · TTA · 혁신제품 등'},
+  {l:`${Y()} 등록`,v:nowY.length,u:'건',sub:`${Y()}년 등록일 기준`,c:'em'},
+  {l:'GS 갱신 검토',v:gsA.filter(gsOld).length,u:'건',sub:'등록 후 3년 경과',c:'warn'}
+ ]:[
   {l:`총 ${t.name}`,v:A.length,u:'건',sub:`등록 ${reg.length} · 진행 ${pend.length}`},
   {l:`기존 등록 (~${Y()-1})`,v:past.length,u:'건',sub:'합계 관리'},
   {l:`${Y()} 등록`,v:nowY.length,u:'건',sub:`${Y()}년 등록일 기준`,c:'em'},
   {l:'연결 제품',v:main.length-miss.length,u:'/'+main.length,sub:'플랫폼·솔루션 기준'},
-  {l:'미보유 제품',v:miss.length,u:'종',sub:isCert&&sub==='GS인증'?`3년 경과 · 갱신 검토 ${A.filter(gsOld).length}건`:'플랫폼·솔루션 중',c:'warn'}
+  {l:'미보유 제품',v:miss.length,u:'종',sub:'플랫폼·솔루션 중',c:'warn'}
  ];
  // products incl. ones outside the product list
  const extra=[...new Set(A.flatMap(p=>p.products))].filter(n=>!S.products.some(x=>x.name===n));
@@ -590,7 +596,6 @@ function renderIP(key){
  <div class="wrap head">
   <span class="eyebrow">00 — ${esc(t.eye)}</span>
   <h1>${esc(t.title)} <span class="em">${Y()}</span></h1>
-  ${isCert?`<div class="subtabs" role="tablist">${CERT_SUBS.map(c=>`<button class="${sub===c.k?'on':''}" role="tab" aria-selected="${sub===c.k}" onclick="setSub('${c.k}')">${c.k}<b>${ALL.filter(p=>p.kind===c.k).length}</b></button>`).join('')}</div>`:''}
   <div class="metarow">
    <span class="basebox">시트 기준일 ${fmtD(S.meta.base)}</span>
    <span>원본 ${esc(S.meta.source)}</span>
@@ -609,16 +614,16 @@ function renderIP(key){
    <div><p class="h3">연도별 등록</p>
     <div class="yrs">${ys.map(y=>`<div><b>${years[y]}</b><i class="${y===Y()?'now':''}" style="height:${years[y]/ym*140}px"></i></div>`).join('')}</div>
     <div class="yrl">${ys.map(y=>`<span>${y}</span>`).join('')}</div>
-    ${multiKind?`<div class="kindsum">${Object.entries(kinds).map(([n,c])=>`<div><b>${c}</b>${esc(n)}</div>`).join('')}</div>`:''}
+    ${multiKind?`<div class="kindsum">${Object.entries(kinds).map(([n,c])=>`<div><b>${c}</b>${esc(KN(n))}</div>`).join('')}</div>`:''}
     ${miss.length?`<p class="h3" style="margin-top:28px">미보유 플랫폼·솔루션</p><div class="gapl">${miss.map(p=>`<span>${esc(p.name)}</span>`).join('')}</div>`:''}
    </div>
   </div>
  </div></section>
  <section class="sec rv in"><div class="wrap">
   <div class="sec-top"><div><span class="eyebrow">02 — List</span><h2>${esc(t.name)} 목록</h2></div></div>
-  <div class="tw"><table class="lst"><tr><th>NO</th>${multiKind?'<th>구분</th>':''}<th>명칭</th><th>상태</th>${A.some(p=>p.filed)?'<th>출원일</th>':''}<th>등록일</th>${hasExp?'<th>만료일</th>':''}<th>등록번호</th><th>기관</th><th>연결 제품·솔루션</th></tr>
+  ${(isCert?[['GS인증',gsA],['일반인증',genA]]:[[null,A]]).map(([hd,G])=>{const L=G.slice().sort((x,y)=>(x.reg||'9999').localeCompare(y.reg||'9999')||(Number(x.no)||0)-(Number(y.no)||0));const multiKind=false;return `${hd?`<p class="h3" style="margin-top:${hd==='GS인증'?0:40}px">${hd} <span style="color:var(--sub);font-weight:500">${G.length}건</span></p>`:''}<div class="tw"><table class="lst"><tr><th>NO</th>${multiKind?'<th>구분</th>':''}<th>명칭</th><th>상태</th>${A.some(p=>p.filed)?'<th>출원일</th>':''}<th>등록일</th>${hasExp?'<th>만료일</th>':''}<th>등록번호</th><th>기관</th><th>연결 제품·솔루션</th></tr>
   ${L.map((p,i)=>{const yend=L[i+1]&&yk(L[i+1])!==yk(p);const cls=ry2(p)===Y()?'new':p.status==='등록완료'?'reg':'';return `<tr class="${yend?'yend':''}"><td>${esc(p.no)}</td>${multiKind?`<td style="white-space:nowrap">${esc(p.kind)}</td>`:''}<td class="ttl">${esc(p.title)}${gsOld(p)?'<span class="flag">3년 경과 · 갱신 검토</span>':''}${p.note?`<small>${esc(p.note)}</small>`:''}</td><td><span class="st ${cls}">${esc(p.status)}</span></td>${A.some(x=>x.filed)?`<td>${fmtD(p.filed)||'-'}</td>`:''}<td>${fmtD(p.reg)||'-'}</td>${hasExp?`<td>${fmtD(p.exp)||'-'}</td>`:''}<td style="white-space:nowrap">${esc(p.regNo||p.appNo||'-')}</td><td>${esc(p.org||'-')}</td><td><div class="tags">${p.products.map(n=>`<span class="tag">${esc(n)}</span>`).join('')||'-'}</div></td></tr>`}).join('')}
-  </table></div>
+  </table></div>`}).join('')}
  </div></section>`;
  $('ftL').textContent=`${t.name} ${A.length}건 · 시트 기준일 ${fmtD(S.meta.base)}`;
 }
